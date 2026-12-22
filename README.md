@@ -1,2 +1,2 @@
 # FreegiftTech
-FreegiftTech is gives news and educational like a gift 🎁
+FreegiftTech gives news and educational guildes like a gift 🎁
