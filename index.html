@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="FreegiftTech brings you technology news, practical digital guides, online business tips and remote-work opportunities.">
+<meta name="theme-color" content="#102b50">
+<title>FreegiftTech | Tech News, Digital Skills & Online Business</title>
+
+  <link rel="manifest" href="./manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FreegiftTech">
+
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<style>
+:root{--navy:#102b50;--blue:#17649a;--yellow:#f5b544;--ink:#17243a;--muted:#65738a;--bg:#f4f7fb;--card:#fff;--line:#e4eaf2;--green:#16845b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.topbar{background:#091d36;color:#dce8f6;padding:8px 5%;font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{background:var(--navy);color:white;position:sticky;top:0;z-index:20;box-shadow:0 4px 18px #071a3026}
+.nav{max-width:1180px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{font-weight:900;font-size:24px;letter-spacing:-.7px}.brand span{color:var(--yellow)}
+.navlinks{display:flex;gap:20px;align-items:center;font-size:14px}.navlinks a:hover{color:var(--yellow)}
+.menu{display:none;background:transparent;color:white;border:1px solid #ffffff55;padding:7px 10px;border-radius:8px}
+.hero{background:linear-gradient(120deg,#102b50,#17649a);color:white;padding:62px 20px}
+.hero-inner{max-width:1180px;margin:auto;display:grid;grid-template-columns:1.35fr .65fr;gap:30px;align-items:center}
+.eyebrow{color:#ffd27c;text-transform:uppercase;letter-spacing:1.5px;font-size:12px;font-weight:bold}
+.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.12;margin:12px 0}.hero p{color:#d9e8f6;max-width:650px}
+.search{display:flex;max-width:570px;margin-top:22px;background:white;border-radius:10px;padding:5px}.search input{flex:1;min-width:0;border:0;outline:0;padding:12px;color:#17243a}.search button,.primary{background:var(--yellow);border:0;color:#17243a;font-weight:bold;padding:12px 18px;border-radius:8px}
+.hero-note{background:#ffffff13;border:1px solid #ffffff30;border-radius:16px;padding:22px}.hero-note strong{font-size:19px}.hero-note p{font-size:14px;margin-bottom:0}
+.container{max-width:1180px;margin:auto;padding:34px 20px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:18px}.section-head h2{margin:0;font-size:26px}.section-head p{margin:3px 0 0;color:var(--muted);font-size:14px}
+.featured{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feature-card,.news-card,.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 5px 18px #12294b08}
+.feature-art{height:145px;background:linear-gradient(135deg,#102b50,#287bb0);display:flex;align-items:center;justify-content:center;color:#fff;font-size:48px}
+.feature-card:nth-child(2) .feature-art{background:linear-gradient(135deg,#3c246d,#8b55b5)}
+.feature-card:nth-child(3) .feature-art{background:linear-gradient(135deg,#12644e,#35a17b)}
+.card-body{padding:19px}.tag{display:inline-block;background:#fff3d9;color:#865500;padding:4px 9px;border-radius:30px;font-size:11px;font-weight:bold;text-transform:uppercase}
+.card-body h3{font-size:19px;line-height:1.35;margin:10px 0}.card-body p{color:var(--muted);font-size:14px;margin:0 0 14px}
+.read-link{color:var(--blue);font-weight:bold;font-size:14px}
+.ad-banner{margin:28px 0;background:#fff8e9;border:1px solid #f3d99e;border-radius:13px;padding:20px;display:flex;justify-content:space-between;align-items:center;gap:18px}.ad-banner p{margin:3px 0 0;color:#65563a;font-size:14px}.ad-banner a{background:var(--navy);color:white;padding:10px 15px;border-radius:8px;white-space:nowrap;font-weight:bold;font-size:13px}
+.news-layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:22px;align-items:start}.news-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.news-card{padding:16px}.news-card small{color:var(--muted)}.news-card h3{font-size:17px;line-height:1.35;margin:8px 0}.news-card p{font-size:13px;color:var(--muted);margin:0 0 12px}.source{font-size:12px;color:var(--blue);font-weight:bold}
+.sidebar{display:grid;gap:15px}.panel{padding:18px}.panel h3{margin:0 0 9px;font-size:18px}.panel p,.panel li{font-size:13px;color:var(--muted)}.panel ul{padding-left:18px;margin:8px 0}
+.btn{display:inline-block;border:0;background:var(--navy);color:white;padding:10px 14px;border-radius:8px;font-weight:bold;font-size:13px}.btn.yellow{background:var(--yellow);color:#17243a}
+.status{font-size:13px;color:var(--muted);margin:0 0 14px}.status.error{color:#a13c2c}.status.ok{color:var(--green)}
+.article-view{display:none;background:white;min-height:70vh}.article-wrap{max-width:850px;margin:auto;padding:35px 20px 65px}.back{border:0;background:#eaf1f8;color:var(--navy);padding:9px 13px;border-radius:8px;font-weight:bold;margin-bottom:20px}.article-wrap h1{font-size:clamp(30px,5vw,44px);line-height:1.15;margin:12px 0}.article-meta{color:var(--muted);font-size:13px;margin-bottom:25px}.article-wrap h2{margin-top:30px;font-size:23px}.article-wrap p,.article-wrap li{color:#35445a}.article-cta{background:#f1f6fb;border-left:4px solid var(--yellow);padding:20px;border-radius:9px;margin:25px 0}.article-cta a{display:inline-block;margin-top:8px}
+.notice{font-size:12px;color:#6d7787;background:#f7f9fc;border:1px solid var(--line);padding:12px;border-radius:9px}
+footer{background:#091d36;color:#d9e4f1;padding:35px 20px;margin-top:35px}.footer-inner{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer-inner p{font-size:13px;color:#aebed0}.footer-links{display:flex;gap:15px;flex-wrap:wrap;font-size:13px}
+.loading{padding:25px;text-align:center;color:var(--muted);background:white;border-radius:12px}
+@media(max-width:800px){.hero-inner{grid-template-columns:1fr}.news-layout{grid-template-columns:1fr}.sidebar{grid-template-columns:repeat(2,1fr)}.navlinks{display:none;position:absolute;top:62px;left:0;right:0;background:var(--navy);padding:18px 22px;flex-direction:column;align-items:flex-start}.navlinks.show{display:flex}.menu{display:block}}
+@media(max-width:620px){.featured{grid-template-columns:1fr}.news-grid{grid-template-columns:1fr}.sidebar{grid-template-columns:1fr}.hero{padding:44px 18px}.section-head{align-items:flex-start;flex-direction:column}.ad-banner{align-items:flex-start;flex-direction:column}.ad-banner a{white-space:normal}}
+</style>
+</head>
+<body>
+<div class="topbar"><span>FreegiftTech — Technology, business and digital opportunities</span><span id="today"></span></div>
+<header><nav class="nav">
+
+  <button id="installApp" class="menu"
+style="display:block;background:#f5b544;color:#102b50;
+border:0;font-weight:bold;">
+⬇ Install App
+  </button>
+<a class="brand" href="#" onclick="showHome();return false">Freegift<span>Tech</span></a>
+<button class="menu" onclick="document.querySelector('.navlinks').classList.toggle('show')">☰ Menu</button>
+<div class="navlinks"><a href="#" onclick="showHome();return false">Home</a><a href="#featured" onclick="showHome()">Featured Guides</a><a href="#latest" onclick="showHome()">Latest News</a><a href="#about" onclick="showHome()">About</a><a href="https://www.facebook.com/profile.php?id=61575851254340" target="_blank" rel="noopener">Facebook</a></div>
+</nav></header>
+<main id="home">
+<section class="hero"><div class="hero-inner">
+<div><div class="eyebrow">Stay informed. Build digital skills.</div><h1>Technology news and practical guides for your next move.</h1><p>Discover useful technology updates, website-building tutorials, online income education and remote-work advice — selected with readers in Nigeria in mind.</p>
+<form class="search" onsubmit="searchNews(event)"><input id="searchInput" placeholder="Search news and guides..." aria-label="Search news and guides"><button type="submit">Search</button></form></div>
+<div class="hero-note"><strong>Your digital growth starts here.</strong><p>Learn how to build a website, explore digital tools and understand opportunities to work online. New headlines are fetched from publisher RSS feeds.</p></div>
+</div></section>
+<section class="container" id="featured">
+<div class="section-head"><div><h2>Featured articles</h2><p>Start with our practical guides and tutorials.</p></div></div>
+<div class="featured" id="featuredCards">
+<article class="feature-card"><div class="feature-art">🌐</div><div class="card-body"><span class="tag">Website Guide</span><h3>How to Host a Website in Nigeria</h3><p>A beginner-friendly guide to choosing hosting, connecting a domain, setting up SSL and publishing your website.</p><a class="read-link" href="#" onclick="openArticle('hosting');return false">Read full guide →</a></div></article>
+<article class="feature-card"><div class="feature-art">📈</div><div class="card-body"><span class="tag">Website Monetization</span><h3>How to Monetize Your Website with Monetag</h3><p>Understand ad formats, setup basics, traffic quality and ways to improve a website before monetizing it.</p><a class="read-link" href="#" onclick="openArticle('monetag');return false">Read full guide →</a></div></article>
+<article class="feature-card"><div class="feature-art">💻</div><div class="card-body"><span class="tag">Remote Work</span><h3>How to Secure a Job Online and Work Remotely from Home</h3><p>Prepare your CV, build proof of skills, find legitimate vacancies and avoid online job scams.</p><a class="read-link" href="#" onclick="openArticle('remote');return false">Read full guide →</a></div></article>
+</div>
+<div class="ad-banner"><div><strong>Ready to put your website online?</strong><p>Explore web hosting, WordPress hosting, email hosting and SSL options from HOSTAFRICA.</p></div><a href="https://hostafrica.ng/hosting/web-hosting/?aff=3440" target="_blank" rel="sponsored noopener">Explore Web Hosting →</a></div>
+</section>
+<section class="container" id="latest">
+<div class="section-head"><div><h2>Latest technology & business news</h2><p>Headlines fetched from publisher RSS feeds. Select a story to read it on its original website.</p></div><button class="btn" onclick="loadNews()">↻ Refresh news</button></div>
+<p id="newsStatus" class="status">Loading the latest headlines…</p>
+<div class="news-layout"><div><div id="newsGrid" class="news-grid"><div class="loading">Fetching latest headlines…</div></div></div>
+<aside class="sidebar">
+<div class="panel"><h3>Digital skills & guides</h3><p>Practical learning resources for people building an online presence or career.</p><ul><li>Website creation and hosting</li><li>Website monetization</li><li>Remote work preparation</li><li>Online safety and digital skills</li></ul></div>
+<div class="panel"><h3>Useful website services</h3><p>Compare services and read the guides before signing up.</p><p><a class="read-link" href="https://hostafrica.ng/hosting/wordpress-hosting/?aff=3440" target="_blank" rel="sponsored noopener">WordPress hosting →</a></p><p><a class="read-link" href="https://hostafrica.ng/email-hosting/?aff=3440" target="_blank" rel="sponsored noopener">Business email hosting →</a></p><p><a class="read-link" href="https://hostafrica.ng/security/ssl/?aff=3440" target="_blank" rel="sponsored noopener">SSL certificates →</a></p></div>
+<div class="panel"><h3>Follow FreegiftTech</h3><p>Get updates and new articles on our Facebook page.</p><a class="btn yellow" href="https://www.facebook.com/profile.php?id=61575851254340" target="_blank" rel="noopener">Follow on Facebook</a></div>
+</aside></div>
+<p class="notice">RSS note: Headlines and excerpts are supplied by the original publishers. Full stories open on the publisher's website. Feed availability depends on the publisher and the RSS service used by this page.</p>
+</section>
+<section class="container" id="about"><div class="panel"><h2>About FreegiftTech</h2><p>FreegiftTech shares technology news, practical website and online-business guides, digital skills resources and remote-work information. Our goal is to make useful digital knowledge easier to understand and apply.</p><p class="notice"><strong>Affiliate disclosure:</strong> Some links on this website are affiliate links. If you sign up or make a purchase through them, we may earn a commission at no additional cost to you. We aim to explain the services clearly; always review a provider's current terms, features and prices before buying.</p></div></section>
+</main>
+<section id="articleView" class="article-view"><div class="article-wrap"><button class="back" onclick="showHome()">← Back to FreegiftTech</button><div id="articleContent"></div></div></section>
+<footer><div class="footer-inner"><div><a class="brand" href="#" onclick="showHome();return false">Freegift<span>Tech</span></a><p>Technology news, digital skills and practical online guides.</p></div><div class="footer-links"><a href="#featured" onclick="showHome()">Featured guides</a><a href="#latest" onclick="showHome()">Latest news</a><a href="https://www.facebook.com/profile.php?id=61575851254340" target="_blank" rel="noopener">Facebook</a></div></div></footer>
+<script>
+const articles={
+hosting:`<span class="tag">Website Guide</span><h1>How to Host a Website in Nigeria</h1><div class="article-meta">FreegiftTech · Beginner's guide</div>
+<p>Hosting makes your website available on the internet. Your website files are stored on a server, while a domain name gives visitors an easy address to reach it. You can build a personal blog, business website, portfolio, news platform or online store and make it accessible to people in Nigeria and around the world.</p>
+<h2>1. Choose a domain name</h2><p>A domain is your website's address, such as <em>yourbusiness.com.ng</em>. Choose a name that is short, easy to spell and relevant to your project. Check availability and compare the renewal price as well as the first-year price before registering.</p>
+<h2>2. Choose a hosting plan</h2><p>For a first website, shared hosting is often a practical starting point because several websites share server resources. WordPress hosting may suit a site built with WordPress. A growing or resource-intensive website may eventually need a VPS or another higher-capacity plan.</p>
+<div class="article-cta"><strong>Explore HOSTAFRICA web hosting</strong><p>Review available plans, features, renewal terms and support before choosing.</p><a class="btn" href="https://hostafrica.ng/hosting/web-hosting/?aff=3440" target="_blank" rel="sponsored noopener">View web hosting plans →</a></div>
+<h2>3. Connect your domain to hosting</h2><p>If your domain and hosting are purchased separately, update the domain's nameservers or DNS records using the values supplied by your hosting provider. DNS changes can take time to become visible worldwide. Follow the provider's current setup instructions carefully.</p>
+<h2>4. Install WordPress or upload your website</h2><p>Many hosting dashboards provide a WordPress installer. If you have built your website with HTML, CSS and JavaScript, upload the files to the website's document root using the hosting file manager or SFTP. Keep a backup of your original files.</p>
+<div class="article-cta"><strong>Planning to use WordPress?</strong><p>Compare a WordPress-focused hosting option for a site managed through the WordPress dashboard.</p><a class="btn" href="https://hostafrica.ng/hosting/wordpress-hosting/?aff=3440" target="_blank" rel="sponsored noopener">Explore WordPress hosting →</a></div>
+<h2>5. Set up a professional email address</h2><p>A business email such as <em>info@yourdomain.com</em> can make communication look more professional. Check mailbox storage, sending limits, spam protection and the number of mailboxes included.</p><p><a class="read-link" href="https://hostafrica.ng/email-hosting/?aff=3440" target="_blank" rel="sponsored noopener">Explore business email hosting →</a></p>
+<h2>6. Protect your website with SSL</h2><p>SSL/TLS encrypts information sent between visitors and your website. HTTPS is especially important for login pages, contact forms and online payments. Check whether SSL is included in your hosting plan and how renewal is handled.</p><p><a class="read-link" href="https://hostafrica.ng/security/ssl/?aff=3440" target="_blank" rel="sponsored noopener">Explore SSL options →</a></p>
+<h2>7. Test and maintain your website</h2><ul><li>Test the website on phones, tablets and computers.</li><li>Check links, forms, page speed and spelling.</li><li>Use strong passwords and update your CMS, themes and plugins.</li><li>Set up regular backups and keep software current.</li><li>Review hosting usage and renew services before expiry.</li></ul>
+<h2>How much does it cost?</h2><p>The total depends on the domain extension, hosting plan, email, SSL and any paid themes or tools. Prices and promotions change, so check the provider's current checkout page and renewal fees. Do not choose a plan based only on its introductory price.</p>
+<h2>Final thoughts</h2><p>Start with a clear purpose, a suitable domain and a hosting plan that matches your expected traffic. Publish useful content, protect your website and improve it as your audience grows.</p><p class="notice">Affiliate disclosure: This guide contains HOSTAFRICA affiliate links. We may earn a commission if you purchase through them, at no extra cost to you.</p>`,
+monetag:`<span class="tag">Website Monetization</span><h1>How to Monetize Your Website with Monetag</h1><div class="article-meta">FreegiftTech · Publisher guide</div>
+<p>Website monetization means earning revenue from the audience and content you build. Advertising networks can help publishers display ads and earn based on eligible ad activity. Monetag is one service publishers can research, but results are not guaranteed and depend on factors such as traffic quality, visitor location, ad format and user experience.</p>
+<h2>1. Build a useful website first</h2><p>Publish original, helpful content for a clear audience. Organize your pages, make navigation easy and ensure the site works well on mobile devices. A site with copied content, broken pages or little value may struggle to build a loyal audience.</p>
+<h2>2. Understand Monetag's options</h2><p>Monetag offers advertising formats for publishers. Formats and availability can change, so read the current documentation to understand how each format works, where it appears, and whether it fits your audience. Avoid formats that disrupt reading or create a poor visitor experience.</p>
+<div class="article-cta"><strong>Visit Monetag</strong><p>Review publisher requirements, available ad formats, payment terms and current policies directly before registering.</p><a class="btn" href="https://monetag.com/?ref_id=zUg8" target="_blank" rel="sponsored noopener">Visit Monetag →</a></div>
+<h2>3. Prepare your website</h2><ul><li>Use a website you own or are authorized to manage.</li><li>Publish original content and provide clear navigation.</li><li>Add an About page and a way to contact the publisher.</li><li>Use a privacy policy and disclose advertising or affiliate relationships where appropriate.</li><li>Check that your site follows the network's current publisher policies.</li></ul>
+<h2>4. Create an account and follow the setup instructions</h2><p>Use accurate account information. Add your website if required, complete any verification steps and follow the platform's current instructions for placing its ad code. Never paste unverified scripts from strangers into your website.</p>
+<h2>5. Place ads thoughtfully</h2><p>Test placements on both desktop and mobile. Keep ads away from navigation controls and avoid misleading buttons or accidental-click layouts. Make sure ads do not cover important content or prevent visitors from using the site.</p>
+<h2>6. Track performance responsibly</h2><p>Use the publisher dashboard to understand available metrics. Compare performance over meaningful periods and consider traffic sources, visitor experience and content quality. Never buy fake traffic, encourage invalid clicks or click your own ads. Such activity can violate advertising policies and put earnings or an account at risk.</p>
+<h2>7. Understand payments and expectations</h2><p>Read the current minimum payout, supported payment methods, fees, verification rules and payment schedule. Advertising income varies; there is no guaranteed daily or monthly amount. Treat early earnings as uncertain and keep improving your content and audience.</p>
+<h2>Other ways to monetize</h2><p>You can combine suitable display advertising with affiliate recommendations, digital products, sponsorships or services. Clearly label sponsored content and affiliate links, and recommend products honestly.</p>
+<h2>Final thoughts</h2><p>Monetization works best when a website already offers genuine value. Focus on useful content, real visitors, policy compliance and a clean browsing experience before trying to maximize ad placements.</p><p class="notice">Affiliate disclosure: This article includes a Monetag referral link. We may receive a benefit if you register through it. Always review Monetag's current terms and policies.</p>`,
+remote:`<span class="tag">Remote Work</span><h1>How to Secure a Job Online and Work Remotely from Home</h1><div class="article-meta">FreegiftTech · Career guide</div>
+<p>Remote work allows you to perform a job away from the employer's office, often from home. Opportunities range from customer support and virtual assistance to software development, design, writing, sales and online teaching. Getting hired takes preparation, evidence of skills and careful job searching.</p>
+<h2>1. Choose a role that matches your strengths</h2><p>Start with one or two job types rather than applying randomly. Examples include customer support, data analysis, bookkeeping, graphic design, content writing, web development, digital marketing and virtual assistance. Review real job descriptions to identify the skills employers repeatedly request.</p>
+<h2>2. Learn the required skills</h2><p>Use reputable courses, documentation and practical projects. Build skills that can be demonstrated. For example, a beginner web developer can create a few responsive sample websites; a writer can prepare writing samples; and a virtual assistant can demonstrate spreadsheet, calendar and communication skills.</p>
+<h2>3. Prepare a clear CV and professional profile</h2><ul><li>Keep your CV easy to scan and tailor it to each role.</li><li>Describe results and practical experience, not just duties.</li><li>Include relevant tools, skills and links to a portfolio.</li><li>Use a professional email address and a clear profile photo where appropriate.</li><li>Be truthful about your experience, location and availability.</li></ul>
+<h2>4. Build a portfolio</h2><p>A portfolio gives employers proof of what you can do. It can be a simple website, a folder of writing samples, a design portfolio, code repositories or case studies. Do not publish confidential work from a previous employer or client without permission.</p>
+<h2>5. Search on reputable job platforms</h2><p>Look at established professional networks, company career pages and recognized remote-work job boards. Search using terms such as “remote”, “work from home”, “entry level” and your target role. Check whether the vacancy is open to applicants in Nigeria; some employers restrict hiring by country or time zone.</p>
+<h2>6. Apply with a tailored message</h2><p>Read the job description carefully. Explain briefly why your experience matches the role, provide relevant work samples and follow the application instructions. Keep a record of the employer, role, date applied and follow-up status.</p>
+<h2>7. Prepare for online interviews</h2><p>Test your internet connection, microphone and camera. Choose a quiet, well-lit place, join on time and prepare examples that show how you solve problems. Ask about responsibilities, working hours, time zone, contract type, payment schedule and equipment requirements.</p>
+<h2>8. Avoid online job scams</h2><ul><li>Be suspicious if a recruiter asks you to pay a fee to get hired or unlock a job.</li><li>Do not share banking passwords, PINs, one-time codes or sensitive identity documents with unverified contacts.</li><li>Verify the vacancy on the company's official careers page and check the recruiter's email domain.</li><li>Be cautious of unusually high pay for very little work or pressure to act immediately.</li><li>Do not receive, transfer or forward money or packages for an unknown employer.</li><li>Read contracts and understand how and when you will be paid before starting.</li></ul>
+<h2>9. Receive payments from clients abroad</h2><p>If you freelance for international clients or work remotely for an overseas business, agree on the payment method, currency, fees and payment schedule before starting. Choose a reputable payment service that supports your country and verify its current eligibility rules, exchange rates, withdrawal options and charges.</p><div class="article-cta"><strong>Need a way to receive international payments?</strong><p>Freelancers and remote workers can explore Cleva for receiving money from people and clients abroad. Review the supported countries, currencies, fees, account requirements and withdrawal terms before opening an account.</p><a class="btn" href="https://app.getcleva.com/refer/CHUK6191" target="_blank" rel="sponsored noopener">Explore Cleva →</a></div>
+<h2>10. Set up a productive home workspace</h2><p>Plan for reliable internet, power backup where possible, a comfortable work area and a schedule that fits the employer's time zone. Protect work accounts with strong unique passwords and multi-factor authentication.</p>
+<h2>10. Stay consistent</h2><p>Track applications, improve your portfolio and practise interviews. Rejection is part of the process. Review what you can improve rather than paying anyone who promises a guaranteed job.</p>
+<h2>Final thoughts</h2><p>A remote career is built through useful skills, visible proof of ability, professional communication and careful verification. Start with a realistic role, create a strong application and keep learning.</p><p class="notice">This article is educational and does not guarantee employment. Always verify employers and vacancies independently. Cleva is included as a referral link; we may receive a benefit if you sign up through it. Check Cleva's current terms and fees.</p>`
+};
+function openArticle(id){document.getElementById('home').style.display='none';document.getElementById('articleView').style.display='block';document.getElementById('articleContent').innerHTML=articles[id]||'<h1>Article not found</h1>';window.scrollTo(0,0);history.replaceState(null,'','#article-'+id)}
+function showHome(){document.getElementById('articleView').style.display='none';document.getElementById('home').style.display='block';window.scrollTo(0,0);history.replaceState(null,'',location.pathname+location.search)}
+const feeds=[
+{name:'Channels Television',url:'https://www.channelstv.com/feed/'},
+{name:'Arise News',url:'https://www.arise.tv/feed/'},
+{name:'Vanguard News',url:'https://www.vanguardngr.com/feed/'},
+{name:'The Punch',url:'https://rss.punchng.com/v1/category/latest_news'}
+];
+let allNews=[];
+function cleanText(s){const d=document.createElement('div');d.innerHTML=s||'';return (d.textContent||'').replace(/\s+/g,' ').trim()}
+function safeDate(s){const d=new Date(s);return isNaN(d)?'':d.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}
+async function loadNews(){
+ const grid=document.getElementById('newsGrid'),status=document.getElementById('newsStatus');
+ status.className='status';status.textContent='Fetching headlines from publisher RSS feeds…';grid.innerHTML='<div class="loading">Loading latest headlines…</div>';
+ const results=await Promise.allSettled(feeds.map(async f=>{
+   const endpoint='https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(f.url);
+   const res=await fetch(endpoint);if(!res.ok)throw new Error('Feed request failed');
+   const data=await res.json();if(data.status!=='ok')throw new Error('Feed unavailable');
+   return (data.items||[]).slice(0,8).map(item=>({title:cleanText(item.title),description:cleanText(item.description||item.content).slice(0,190),link:item.link,source:f.name,date:item.pubDate}));
+ }));
+ allNews=results.filter(r=>r.status==='fulfilled').flatMap(r=>r.value).filter(x=>x.title&&x.link).sort((a,b)=>new Date(b.date)-new Date(a.date));
+ renderNews(allNews);
+ const good=results.filter(r=>r.status==='fulfilled').length;
+ if(allNews.length){status.className='status ok';status.textContent=`Showing ${allNews.length} headlines from ${good} of ${feeds.length} RSS feeds. Feed content is provided by the publishers.`}
+ else{status.className='status error';status.textContent='The RSS service could not retrieve headlines right now. Please refresh later or visit the publishers directly.'}
+}
+function renderNews(items){
+ const grid=document.getElementById('newsGrid');
+ if(!items.length){grid.innerHTML='<div class="loading">No headlines available at the moment.</div>';return}
+ grid.innerHTML=items.map(n=>`<article class="news-card"><small>${safeDate(n.date)} · ${n.source}</small><h3>${escapeHTML(n.title)}</h3><p>${escapeHTML(n.description||'Open the publisher to read this story.')}</p><a class="source" href="${safeURL(n.link)}" target="_blank" rel="noopener noreferrer">Read full story →</a></article>`).join('');
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function safeURL(s){try{const u=new URL(s);return ['http:','https:'].includes(u.protocol)?u.href:'#'}catch(e){return '#'}}
+function searchNews(e){e.preventDefault();const q=document.getElementById('searchInput').value.toLowerCase().trim();const matches=allNews.filter(n=>(n.title+' '+n.description+' '+n.source).toLowerCase().includes(q));renderNews(matches);document.getElementById('latest').scrollIntoView({behavior:'smooth'});document.getElementById('newsStatus').textContent=q?`${matches.length} matching headline(s).`: 'Showing all available headlines.'}
+document.getElementById('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+loadNews();
+if(location.hash.startsWith('#article-')){const id=location.hash.replace('#article-','');if(articles[id])openArticle(id)}
+
+  <script src="https://5gvci.com/act/files/tag.min.js?z=11559859" data-cfasync="false" async></script>
+</script>
+</body>
+</html> 
