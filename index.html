@@ -471,6 +471,75 @@ background:white;
 border-radius:12px
 }
 
+/* SMARTLINK ADVERTISEMENT WINDOW */
+
+.smartlink-modal{
+display:none;
+position:fixed;
+inset:0;
+z-index:99999;
+background:rgba(0,0,0,.88);
+align-items:center;
+justify-content:center;
+padding:15px
+}
+
+.smartlink-modal.show{
+display:flex
+}
+
+.smartlink-box{
+width:100%;
+max-width:600px;
+height:85vh;
+max-height:750px;
+background:white;
+border-radius:14px;
+overflow:hidden;
+display:flex;
+flex-direction:column;
+box-shadow:0 10px 40px #0008
+}
+
+.smartlink-header{
+background:#102b50;
+color:white;
+padding:13px 16px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px
+}
+
+.smartlink-header strong{
+font-size:15px
+}
+
+.smartlink-close{
+background:#f5b544;
+color:#102b50;
+border:0;
+border-radius:7px;
+padding:9px 13px;
+font-weight:bold;
+cursor:pointer
+}
+
+.smartlink-frame{
+flex:1;
+width:100%;
+border:0;
+background:white
+}
+
+.smartlink-footer{
+padding:12px;
+text-align:center;
+font-size:12px;
+color:#65738a;
+background:#f4f7fb
+}
+
 @media(max-width:800px){
 .hero-inner{grid-template-columns:1fr}
 .news-layout{grid-template-columns:1fr}
@@ -504,6 +573,7 @@ align-items:flex-start;
 flex-direction:column
 }
 .ad-banner a{white-space:normal}
+.smartlink-box{height:90vh}
 }
 </style>
 </head>
@@ -726,6 +796,35 @@ before buying.
 </div>
 </section>
 
+<!-- SMARTLINK ADVERTISEMENT WINDOW -->
+
+<div class="smartlink-modal" id="smartlinkModal">
+
+<div class="smartlink-box">
+
+<div class="smartlink-header">
+<strong>Sponsored Advertisement</strong>
+
+<button class="smartlink-close" onclick="closeSmartlink()">
+✕ Close & Continue Reading
+</button>
+</div>
+
+<iframe
+id="smartlinkFrame"
+class="smartlink-frame"
+src="about:blank"
+title="Sponsored advertisement"
+referrerpolicy="strict-origin-when-cross-origin">
+</iframe>
+
+<div class="smartlink-footer">
+FreegiftTech · Advertisement
+</div>
+
+</div>
+</div>
+
 <footer>
 
 <div class="footer-inner">
@@ -747,6 +846,9 @@ Freegift<span>Tech</span>
 </footer>
 
 <script>
+
+// ARTICLE DATABASE
+
 const articles = {
 
 hosting: `
@@ -939,7 +1041,7 @@ document.getElementById('articleContent').innerHTML=articles[id];
 
 window.scrollTo(0,0);
 
-history.pushState({article:id},'', '#article-'+id);
+history.pushState({article:id},'','#article-'+id);
 
 }
 
@@ -980,6 +1082,115 @@ document.getElementById('articleView').style.display='none';
 document.getElementById('home').style.display='block';
 
 });
+
+
+// SMARTLINK ADVERTISEMENT SYSTEM
+
+const SMARTLINK_URL = "https://uplcm.com/4/9653889";
+
+const SMARTLINK_INTERVAL = 5 * 60 * 1000;
+
+const SMARTLINK_STORAGE_KEY = "freegifttech_smartlink_last_shown";
+
+let pendingNewsUrl = "";
+
+function canShowSmartlink(){
+
+try{
+
+const lastShown = Number(
+localStorage.getItem(SMARTLINK_STORAGE_KEY) || 0
+);
+
+return Date.now() - lastShown >= SMARTLINK_INTERVAL;
+
+}catch(error){
+
+return true;
+
+}
+
+}
+
+
+function openSmartlink(newsUrl){
+
+pendingNewsUrl = newsUrl;
+
+try{
+
+localStorage.setItem(
+SMARTLINK_STORAGE_KEY,
+String(Date.now())
+);
+
+}catch(error){
+
+console.log("Smartlink storage unavailable.");
+
+}
+
+const modal = document.getElementById("smartlinkModal");
+
+const frame = document.getElementById("smartlinkFrame");
+
+modal.classList.add("show");
+
+frame.src = SMARTLINK_URL;
+
+document.body.style.overflow = "hidden";
+
+}
+
+
+function closeSmartlink(){
+
+const modal = document.getElementById("smartlinkModal");
+
+const frame = document.getElementById("smartlinkFrame");
+
+modal.classList.remove("show");
+
+frame.src = "about:blank";
+
+document.body.style.overflow = "";
+
+if(pendingNewsUrl){
+
+const articleUrl = pendingNewsUrl;
+
+pendingNewsUrl = "";
+
+window.open(
+articleUrl,
+"_blank",
+"noopener,noreferrer"
+);
+
+}
+
+}
+
+
+function handleNewsClick(newsUrl){
+
+if(!newsUrl || newsUrl === "#") return;
+
+if(canShowSmartlink()){
+
+openSmartlink(newsUrl);
+
+}else{
+
+window.open(
+newsUrl,
+"_blank",
+"noopener,noreferrer"
+);
+
+}
+
+}
 
 
 // RSS NEWS FEEDS
@@ -1107,7 +1318,7 @@ grid.innerHTML=items.map(n=>`
 
 <p>${escapeHTML(n.description||'Open the publisher to read this story.')}</p>
 
-<a class="source"
+<a class="source news-read-link"
 href="${safeURL(n.link)}"
 target="_blank"
 rel="noopener noreferrer">
@@ -1121,6 +1332,25 @@ Read full story →
 `).join('');
 
 }
+
+
+// NEWS CLICK INTERCEPTION
+
+document.getElementById("newsGrid").addEventListener(
+"click",
+function(event){
+
+const link=event.target.closest(".news-read-link");
+
+if(!link) return;
+
+event.preventDefault();
+
+handleNewsClick(link.href);
+
+}
+);
+
 
 function escapeHTML(s){
 
@@ -1230,7 +1460,7 @@ deferredPrompt=null;
 
 }else{
 
-alert('To install FreegiftTech:\\n\\nAndroid Chrome: Open the browser menu and select Install app or Add to Home screen.\\n\\niPhone Safari: Tap Share, then Add to Home Screen.\\n\\nIf the install option is unavailable, check that the website is hosted on HTTPS and has a valid web app manifest.');
+alert('To install FreegiftTech:\n\nAndroid Chrome: Open the browser menu and select Install app or Add to Home screen.\n\niPhone Safari: Tap Share, then Add to Home Screen.\n\nIf the install option is unavailable, check that the website is hosted on HTTPS and has a valid web app manifest.');
 
 }
 
@@ -1283,8 +1513,12 @@ if(articles[id]) openArticle(id);
 </script>
 
 <!-- MONETAG ADVERTISEMENT SCRIPT -->
-<script src="https://5gvci.com/act/files/tag.min.js?z=11559859"
-data-cfasync="false" async></script>
+
+<script
+src="https://5gvci.com/act/files/tag.min.js?z=11559859"
+data-cfasync="false"
+async>
+</script>
 
 </body>
 </html>
